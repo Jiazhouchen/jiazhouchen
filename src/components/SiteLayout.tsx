@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { content } from '../content'
 import { getLiveDocPath } from '../utils/liveDocs'
 import { ThemeToggle } from './ThemeToggle'
+import { GovernmentDisclaimer } from './GovernmentDisclaimer'
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -57,6 +58,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className={liveDoc ? 'site-shell site-shell--live-doc' : 'site-shell'}>
+      <GovernmentDisclaimer />
       <header ref={headerRef} className="site-header no-print">
         <NavLink className="site-brand" to="/" aria-label="Jiazhou Chen, home" onClick={handleBrandClick}>
           Jiazhou Chen

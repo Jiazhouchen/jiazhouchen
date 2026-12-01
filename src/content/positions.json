@@ -2,6 +2,7 @@
   {
     "id": "nimh-postdoc",
     "role": "Postdoctoral Fellow",
+    "usgov": true,
     "start": "2025-01",
     "end": null,
     "dateLabel": "2025–Present",
@@ -23,6 +24,7 @@
   {
     "id": "phd-predoctoral",
     "role": "Predoctoral Fellow",
+    "usgov": true,
     "start": "2020-01",
     "end": "2025-12",
     "dateLabel": "2020–2025",
@@ -51,6 +53,7 @@
   {
     "id": "pittsburgh-programmer",
     "role": "Research Programmer / Analyst",
+    "usgov": false,
     "start": "2017-01",
     "end": "2020-12",
     "dateLabel": "2017–2020",

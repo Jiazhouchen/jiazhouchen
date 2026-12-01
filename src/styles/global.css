@@ -92,6 +92,55 @@ h2 {
   min-height: 100vh;
 }
 
+.government-disclaimer {
+  width: min(calc(100% - 2rem), 540px);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-surface-strong);
+  box-shadow: var(--shadow-glass);
+  color: var(--text);
+  backdrop-filter: blur(24px) saturate(1.12);
+  -webkit-backdrop-filter: blur(24px) saturate(1.12);
+}
+
+.government-disclaimer::backdrop {
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.government-disclaimer h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.8rem, 5vw, 2.2rem);
+}
+
+.government-disclaimer p {
+  margin-bottom: 1.75rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.government-disclaimer__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media screen {
+  html:has(.government-disclaimer[open]) {
+    overflow: hidden;
+  }
+}
+
+@media print {
+  .government-disclaimer::backdrop {
+    display: none;
+  }
+}
+
 .site-shell--live-doc {
   display: grid;
   height: 100dvh;
@@ -2118,6 +2167,17 @@ h2 {
 
   .equal-contribution-note {
     font-size: 7.5pt;
+  }
+
+  .cv-page .output-item .equal-contribution-note {
+    display: none;
+  }
+
+  .cv-contribution-note {
+    margin: 0 0 0.08in;
+    color: var(--text-muted);
+    font-size: 7.5pt;
+    break-after: avoid;
   }
 
   .cv-entry,

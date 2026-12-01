@@ -10,7 +10,7 @@ import postJson from './post.json'
 import profileJson from './profile.json'
 import publicationsJson from './publications.json'
 import researchAreasJson from './researchAreas.json'
-import researchJson from './research.json'
+import positionsJson from './positions.json'
 import skillsJson from './skills.json'
 import teachingJson from './teaching.json'
 import presentationsJson from './presentations.json'
@@ -91,9 +91,10 @@ const educationSchema = z.array(z.object({
   })).min(1),
 }))
 
-const researchSchema = z.array(z.object({
+const positionsSchema = z.array(z.object({
   id,
   role: z.string().min(1),
+  usgov: z.boolean(),
   start: date,
   end: date.nullable(),
   dateLabel: z.string().min(1),
@@ -227,7 +228,7 @@ export function validateAllContent() {
   const liveDocs = parse('liveDoc', liveDocSchema, liveDocJson)
   const posts = parse('post', postsSchema, postJson)
   const education = parse('education', educationSchema, educationJson)
-  const research = parse('research', researchSchema, researchJson)
+  const positions = parse('positions', positionsSchema, positionsJson)
   const teaching = parse('teaching', teachingSchema, teachingJson)
   const publications = parse('publications', publicationsSchema, publicationsJson)
   const presentations = parse('presentations', presentationsSchema, presentationsJson)
@@ -254,7 +255,7 @@ export function validateAllContent() {
     'contact profile': contact.profiles,
     post: posts,
     education,
-    research,
+    positions,
     teaching,
     publications,
     presentations,
@@ -272,7 +273,7 @@ export function validateAllContent() {
 
   ensureReferences('profile.origin.locationId', [profile.origin.locationId], locationIds)
   education.forEach((entry) => ensureReferences(`education ${entry.id}.experience.locationId`, [entry.experience.locationId], locationIds))
-  research.forEach((entry) => ensureReferences(`research ${entry.id}.experience.locationId`, [entry.experience.locationId], locationIds))
+  positions.forEach((entry) => ensureReferences(`position ${entry.id}.experience.locationId`, [entry.experience.locationId], locationIds))
 
   const educationExperiences = education.map((entry) => {
     const institution = entry.institutions[entry.experience.institutionIndex]
@@ -294,7 +295,7 @@ export function validateAllContent() {
     }
   })
 
-  const researchExperiences = research.map((entry) => ({
+  const positionExperiences = positions.map((entry) => ({
     id: entry.id,
     locationId: entry.experience.locationId,
     type: 'research' as const,
@@ -312,7 +313,7 @@ export function validateAllContent() {
   const experiences = {
     locations,
     experiences: [
-      ...researchExperiences,
+      ...positionExperiences,
       ...educationExperiences,
       {
         id: 'guangzhou-home',
@@ -334,7 +335,7 @@ export function validateAllContent() {
   publications.forEach((publication) => ensureReferences(`publication ${publication.id}.researchAreaIds`, publication.researchAreaIds, researchAreaIds))
   presentations.forEach((presentation) => ensureReferences(`presentation ${presentation.id}.researchAreaIds`, presentation.researchAreaIds, researchAreaIds))
 
-  return { profile, contact, liveDocs, posts, education, research, teaching, publications, presentations, skills, additional, awards, experiences, researchAreas }
+  return { profile, contact, liveDocs, posts, education, positions, teaching, publications, presentations, skills, additional, awards, experiences, researchAreas }
 }
 
 export const content = validateAllContent()

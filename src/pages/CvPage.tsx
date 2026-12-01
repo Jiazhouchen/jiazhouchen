@@ -26,6 +26,9 @@ type PrivatePrintContact = {
 export function CvPage() {
   const printDialogRef = useRef<HTMLDialogElement>(null)
   const [privatePrintContact, setPrivatePrintContact] = useState<PrivatePrintContact | null>(null)
+  const hasEqualContribution = content.publications.some((publication) =>
+    publication.authors.some(({ equalContribution }) => equalContribution),
+  )
 
   usePageMeta({
     title: 'Curriculum Vitae · Jiazhou Chen',
@@ -143,7 +146,7 @@ export function CvPage() {
 
         <section className="cv-section" id="research" aria-labelledby="research-heading">
           <h2 id="research-heading">Research Experience</h2>
-          {content.research.map((entry) => (
+          {content.positions.map((entry) => (
             <article className="cv-entry" key={entry.id}>
               <div className="cv-entry__heading">
                 <h3>{entry.role}</h3>
@@ -165,6 +168,9 @@ export function CvPage() {
 
         <section className="cv-section" id="publications" aria-labelledby="publications-heading">
           <h2 id="publications-heading">Publications</h2>
+          {hasEqualContribution && (
+            <small className="cv-contribution-note print-only"><sup>*</sup> Equal contribution</small>
+          )}
           <div className="output-list">
             {content.publications.map((publication) => <PublicationItem publication={publication} key={publication.id} />)}
           </div>
